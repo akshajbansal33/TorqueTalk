@@ -3,32 +3,39 @@ import { useNavigate } from 'react-router-dom';
 import Header from '../components/Header';
 import BodyTypeCard from '../components/BodyTypeCard';
 import Footer from '../components/Footer';
-
-// Data imports
 import { bodyTypes } from '../data/bodyTypes';
-import { cars } from '../data/cars';
+import { useCarCatalog } from '../context/CarCatalogContext';
 import './Home.css';
+
+const BODY_TYPE_MAP = {
+  Limousine: 'sedan',
+  'SUV Range': 'suv',
+  'Cabriolets / Roadsters': 'coupe'
+};
 
 function BodyTypesPage() {
   const navigate = useNavigate();
+  const { cars } = useCarCatalog();
 
   const handleBodyTypeClick = (bodyTypeName) => {
-    // Navigate back to home page and pass body type as query param
-    navigate(`/?bodyType=${encodeURIComponent(bodyTypeName)}`);
+    navigate(`/new-cars?bodyType=${encodeURIComponent(bodyTypeName)}`);
+  };
+
+  const getBodyTypeCount = (name) => {
+    const targetType = BODY_TYPE_MAP[name] || name.toLowerCase();
+    return cars.filter((car) => !car.isUsed && car.bodyType.toLowerCase() === targetType).length;
   };
 
   return (
     <div className="bodytypes-page-wrapper" style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
-      {/* 1. Header */}
       <Header />
 
-      {/* 2. Page Hero with Video Background */}
       <div className="bodytypes-hero">
-        <video 
-          className="bodytypes-hero-video" 
-          autoPlay 
-          loop 
-          muted 
+        <video
+          className="bodytypes-hero-video"
+          autoPlay
+          loop
+          muted
           playsInline
           src="/video/home.mp4"
         >
@@ -45,35 +52,19 @@ function BodyTypesPage() {
         </button>
       </div>
 
-      {/* 3. Body Types Grid */}
       <main style={{ flexGrow: 1 }} className="page-container">
         <div className="bodytypes-grid" style={{ margin: '0' }}>
-          {bodyTypes.map((type) => {
-            const getTargetFilterKey = (name) => {
-              if (name === 'Limousine') return 'sedan';
-              if (name === 'SUV Range') return 'suv';
-              if (name === 'Cabriolets / Roadsters') return 'coupe';
-              return name.toLowerCase();
-            };
-
-            const dynamicCount = cars.filter(car => {
-              const targetKey = getTargetFilterKey(type.name);
-              return car.bodyType.toLowerCase() === targetKey && !car.isUsed;
-            }).length;
-
-            return (
-              <BodyTypeCard
-                key={type.id}
-                bodyType={type}
-                dynamicCount={dynamicCount}
-                onClick={handleBodyTypeClick}
-              />
-            );
-          })}
+          {bodyTypes.map((type) => (
+            <BodyTypeCard
+              key={type.id}
+              bodyType={type}
+              dynamicCount={getBodyTypeCount(type.name)}
+              onClick={handleBodyTypeClick}
+            />
+          ))}
         </div>
       </main>
 
-      {/* 4. Footer */}
       <Footer />
     </div>
   );

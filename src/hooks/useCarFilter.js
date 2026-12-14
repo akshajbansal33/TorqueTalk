@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useCallback } from 'react';
 
 /* 
   Custom React Hook: useCarFilter
@@ -27,15 +27,15 @@ export function useCarFilter(initialCars) {
   });
 
   // Handler to update a single key in the filters object
-  const handleFilterChange = (key, value) => {
+  const handleFilterChange = useCallback((key, value) => {
     setFilters((prev) => ({
       ...prev,
       [key]: value
     }));
-  };
+  }, []);
 
   // Reset all search parameters and filters to default
-  const resetFilters = () => {
+  const resetFilters = useCallback(() => {
     setSearchQuery('');
     setSearchMode('budget');
     setFilters({
@@ -45,7 +45,7 @@ export function useCarFilter(initialCars) {
       fuel: '',
       transmission: ''
     });
-  };
+  }, []);
 
   /* 
     Memoized filtered cars array

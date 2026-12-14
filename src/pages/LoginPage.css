@@ -385,5 +385,184 @@
   }
 }
 
+/* Two-Section Sign Up & Admin Login Upgrades */
+.login-form-card-wide {
+  max-width: 520px;
+}
+
+.login-brand-wordmark {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #f5f5f5;
+  letter-spacing: -0.02em;
+}
+
+.login-page-heading {
+  font-family: var(--font-heading);
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0.4rem 0 0.25rem;
+}
+
+.login-input-plain {
+  padding-left: 14px;
+}
+
+.auth-section {
+  background: rgba(25, 22, 20, 0.55);
+  border: 1px solid rgba(214, 195, 178, 0.14);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+}
+
+.auth-section-admin {
+  border-color: rgba(229, 9, 20, 0.28);
+  background: rgba(30, 18, 20, 0.5);
+}
+
+.auth-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.auth-section-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #f5f5f5;
+  margin: 0;
+}
+
+.auth-section-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(214, 195, 178, 0.15);
+  color: #d6c3b2;
+}
+
+.auth-section-badge-admin {
+  background: rgba(229, 9, 20, 0.18);
+  color: #fca5a5;
+}
+
+.auth-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 1.25rem 0;
+  color: #a8a29e;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid rgba(214, 195, 178, 0.16);
+}
+
+.auth-divider span {
+  padding: 0 0.75rem;
+}
+
+.login-btn-admin {
+  background: linear-gradient(135deg, #e50914 0%, #991b1b 100%);
+  box-shadow: 0 4px 16px rgba(229, 9, 20, 0.3);
+}
+
+.active-session-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+  margin-bottom: 1.25rem;
+  border-radius: var(--radius-md);
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.active-session-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: #f5f5f5;
+  font-size: 0.85rem;
+}
+
+.session-email {
+  color: #a8a29e;
+  font-size: 0.78rem;
+}
+
+.session-role-pill {
+  display: inline-block;
+  width: fit-content;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 2px;
+}
+
+.session-role-pill.role-admin {
+  background: rgba(229, 9, 20, 0.22);
+  color: #fca5a5;
+}
+
+.session-role-pill.role-customer {
+  background: rgba(16, 185, 129, 0.22);
+  color: #6ee7b7;
+}
+
+.active-session-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.btn-session-dashboard,
+.btn-session-logout {
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-session-dashboard {
+  background: #e50914;
+  color: #ffffff;
+}
+
+.btn-session-logout {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+@media (max-width: 600px) {
+  .auth-two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
 
 

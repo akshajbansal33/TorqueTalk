@@ -1735,5 +1735,5 @@ export const carSpecifications = {
  */
 export function getCarSpecifications(car) {
   if (!car) return null;
-  return carSpecifications[car.id] || null;
+  return carSpecifications[car.id] || car.customSpecs || null;
 }

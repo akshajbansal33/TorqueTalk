@@ -2,7 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
-import { cars } from '../data/cars';
+import { useCarCatalog } from '../context/CarCatalogContext';
 import { formatIndianPrice } from '../components/CarCard';
 import {
   FormField,
@@ -12,6 +12,7 @@ import {
   ToggleSwitch
 } from '../components/common';
 import { useUserPreferencesStore } from '../store/userPreferencesStore';
+import { calculateFinanceMetrics } from '../utils/finance';
 import './FinancePage.css';
 
 /* 
@@ -25,6 +26,7 @@ import './FinancePage.css';
 function FinancePage() {
   const [searchParams] = useSearchParams();
   const preselectedCarId = searchParams.get('carId');
+  const { cars } = useCarCatalog();
 
   // Zustand store actions
   const saveCalculation = useUserPreferencesStore((s) => s.saveCalculation);
@@ -40,7 +42,7 @@ function FinancePage() {
 
   const activeCar = useMemo(() => {
     return cars.find((c) => String(c.id) === String(selectedCarId)) || cars[0];
-  }, [selectedCarId]);
+  }, [cars, selectedCarId]);
 
   // Financial Controlled Slider Inputs
   const [downPaymentPercent, setDownPaymentPercent] = useState(25); // 25% down payment
@@ -61,63 +63,13 @@ function FinancePage() {
 
   // Mathematical Calculation of EMI
   const financeMetrics = useMemo(() => {
-    const basePrice = Number(activeCar?.price || 10000000);
-    const insuranceAddon = includeInsuranceInLoan ? Math.round(basePrice * 0.03) : 0;
-    const finalAssetPrice = basePrice + insuranceAddon;
-
-    const downPaymentAmount = Math.round(finalAssetPrice * (downPaymentPercent / 100));
-    const principalLoanAmount = finalAssetPrice - downPaymentAmount;
-
-    const tenureMonths = tenureYears * 12;
-    const monthlyRate = interestRate / (12 * 100);
-
-    // Standard EMI formula: E = P * r * (1 + r)^n / ((1 + r)^n - 1)
-    let monthlyEmi = 0;
-    if (monthlyRate > 0) {
-      const compoundFactor = Math.pow(1 + monthlyRate, tenureMonths);
-      monthlyEmi = Math.round((principalLoanAmount * monthlyRate * compoundFactor) / (compoundFactor - 1));
-    } else {
-      monthlyEmi = Math.round(principalLoanAmount / tenureMonths);
-    }
-
-    const totalRepayment = monthlyEmi * tenureMonths;
-    const totalInterestPayable = Math.max(0, totalRepayment - principalLoanAmount);
-    const interestPercent = Math.round((totalInterestPayable / (totalRepayment || 1)) * 100);
-    const principalPercent = 100 - interestPercent;
-
-    // Generate yearly amortization table
-    const amortizationSchedule = [];
-    let remainingPrincipal = principalLoanAmount;
-    for (let yr = 1; yr <= tenureYears; yr++) {
-      let yearlyInterest = 0;
-      let yearlyPrincipal = 0;
-      for (let m = 1; m <= 12; m++) {
-        const interestForMonth = remainingPrincipal * monthlyRate;
-        const principalForMonth = monthlyEmi - interestForMonth;
-        yearlyInterest += interestForMonth;
-        yearlyPrincipal += principalForMonth;
-        remainingPrincipal = Math.max(0, remainingPrincipal - principalForMonth);
-      }
-      amortizationSchedule.push({
-        year: yr,
-        principalPaid: Math.round(yearlyPrincipal),
-        interestPaid: Math.round(yearlyInterest),
-        remainingBalance: Math.round(remainingPrincipal)
-      });
-    }
-
-    return {
-      finalAssetPrice,
-      downPaymentAmount,
-      principalLoanAmount,
-      tenureMonths,
-      monthlyEmi,
-      totalInterestPayable,
-      totalRepayment,
-      interestPercent,
-      principalPercent,
-      amortizationSchedule
-    };
+    return calculateFinanceMetrics({
+      basePrice: Number(activeCar?.price || 10000000),
+      downPaymentPercent,
+      tenureYears,
+      interestRate,
+      includeInsuranceInLoan
+    });
   }, [activeCar, downPaymentPercent, tenureYears, interestRate, includeInsuranceInLoan]);
 
   // Car select options
@@ -126,7 +78,7 @@ function FinancePage() {
       value: String(c.id),
       label: `${c.brand} ${c.name} (${formatIndianPrice(c.price)})`
     }));
-  }, []);
+  }, [cars]);
 
   // Handle Save Calculation to Zustand Store
   const handleSaveToStore = () => {

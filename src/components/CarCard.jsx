@@ -173,4 +173,4 @@ function CarCard({ car, onCompareToggle, isCompared, onViewDetails }) {
   );
 }
 
-export default CarCard;
+export default React.memo(CarCard);

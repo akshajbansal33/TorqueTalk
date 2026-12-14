@@ -3,59 +3,53 @@ import { useNavigate } from 'react-router-dom';
 import Header from '../components/Header';
 import BudgetCard from '../components/BudgetCard';
 import Footer from '../components/Footer';
-
-// Data imports
 import { budgets } from '../data/budgets';
-import { cars } from '../data/cars';
+import { useCarCatalog } from '../context/CarCatalogContext';
 import './Home.css';
+
+// Price bounds (min exclusive, max inclusive) for each budget tier
+const BUDGET_RANGES = {
+  '9000000': [0, 9000000],
+  '12000000': [9000000, 12000000],
+  '18000000': [12000000, 18000000],
+  '25000000': [18000000, 25000000],
+  '40000000': [25000000, 40000000],
+  luxury: [40000000, Infinity]
+};
 
 function BudgetsPage() {
   const navigate = useNavigate();
+  const { cars } = useCarCatalog();
 
   const handleBudgetClick = (budgetValue) => {
-    // Navigate back to home page and pass budget as query param
-    navigate(`/?budget=${encodeURIComponent(budgetValue)}&mode=budget`);
+    navigate(`/new-cars?budget=${encodeURIComponent(budgetValue)}&mode=budget`);
   };
 
   const getBudgetCount = (value) => {
-    // default new cars count
-    const matchesTab = (car) => !car.isUsed;
-    if (value === '9000000') {
-      return cars.filter(car => car.price <= 9000000 && matchesTab(car)).length;
-    }
-    if (value === '12000000') {
-      return cars.filter(car => car.price > 9000000 && car.price <= 12000000 && matchesTab(car)).length;
-    }
-    if (value === '18000000') {
-      return cars.filter(car => car.price > 12000000 && car.price <= 18000000 && matchesTab(car)).length;
-    }
-    if (value === '25000000') {
-      return cars.filter(car => car.price > 18000000 && car.price <= 25000000 && matchesTab(car)).length;
-    }
-    if (value === '40000000') {
-      return cars.filter(car => car.price > 25000000 && car.price <= 40000000 && matchesTab(car)).length;
-    }
-    if (value === 'luxury') {
-      return cars.filter(car => car.price > 40000000 && matchesTab(car)).length;
-    }
-    return 0;
+    const range = BUDGET_RANGES[value];
+    if (!range) return 0;
+    const [minPrice, maxPrice] = range;
+    return cars.filter((car) => !car.isUsed && car.price > minPrice && car.price <= maxPrice).length;
   };
 
   return (
     <div className="budgets-page-wrapper" style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
-      {/* 1. Header */}
       <Header />
 
-      {/* 2. Page Hero with Photo Background */}
       <div className="budgets-hero">
-        <img 
-          src="/video/budget_car.png" 
-          alt="Budget car background" 
-          className="budgets-hero-img" 
-        />
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          poster="/video/budget_car.png"
+          src="/video/home.mp4"
+          className="budgets-hero-img"
+        >
+          Your browser does not support the video tag.
+        </video>
         <div className="budgets-hero-overlay"></div>
 
-        {/* Back button shifted to top left */}
         <button className="budgets-back-btn" onClick={() => navigate('/')} title="Back to Home">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{ marginRight: '6px' }} className="back-arrow-svg">
             <line x1="19" y1="12" x2="5" y2="12"></line>
@@ -65,24 +59,19 @@ function BudgetsPage() {
         </button>
       </div>
 
-      {/* 3. Budgets Grid */}
       <main style={{ flexGrow: 1 }} className="page-container">
         <div className="budgets-grid" style={{ margin: '0' }}>
-          {budgets.map((budget) => {
-            const dynamicCount = getBudgetCount(budget.value);
-            return (
-              <BudgetCard
-                key={budget.id}
-                budget={budget}
-                dynamicCount={dynamicCount}
-                onClick={handleBudgetClick}
-              />
-            );
-          })}
+          {budgets.map((budget) => (
+            <BudgetCard
+              key={budget.id}
+              budget={budget}
+              dynamicCount={getBudgetCount(budget.value)}
+              onClick={handleBudgetClick}
+            />
+          ))}
         </div>
       </main>
 
-      {/* 4. Footer */}
       <Footer />
     </div>
   );

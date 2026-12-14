@@ -20,7 +20,7 @@ const getInitialState = () => {
   return {
     recentlyViewedCars: [],
     savedCalculations: [],
-    preferredHubCity: 'Mumbai',
+    preferredHubCity: import.meta.env.VITE_DEFAULT_CITY || 'Mumbai',
     activeCurrency: 'INR',
     notificationsEnabled: true
   };
@@ -31,7 +31,7 @@ const initial = getInitialState();
 export const useUserPreferencesStore = create((set) => ({
   recentlyViewedCars: initial.recentlyViewedCars || [],
   savedCalculations: initial.savedCalculations || [],
-  preferredHubCity: initial.preferredHubCity || 'Mumbai',
+  preferredHubCity: initial.preferredHubCity || import.meta.env.VITE_DEFAULT_CITY || 'Mumbai',
   activeCurrency: initial.activeCurrency || 'INR',
   notificationsEnabled: initial.notificationsEnabled ?? true,
 

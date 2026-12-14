@@ -12,8 +12,8 @@ function BrandsPage() {
   const navigate = useNavigate();
 
   const handleBrandClick = (brandName) => {
-    // Navigate back to home page and pass selected brand as query param
-    navigate(`/?brand=${encodeURIComponent(brandName)}&mode=brand`);
+    // Navigate to New Cars catalog with selected brand filter
+    navigate(`/new-cars?brand=${encodeURIComponent(brandName)}&mode=brand`);
   };
 
   return (

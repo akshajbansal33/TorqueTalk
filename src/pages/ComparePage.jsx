@@ -3,7 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { formatIndianPrice } from '../components/CarCard';
-import { cars } from '../data/cars';
+import { useCarCatalog } from '../context/CarCatalogContext';
 import { getCarSpecifications } from '../data/carSpecifications';
 import { useCompare } from '../context/CompareContext';
 import './ComparePage.css';
@@ -17,6 +17,7 @@ import './ComparePage.css';
 */
 function ComparePage() {
   const navigate = useNavigate();
+  const { cars } = useCarCatalog();
   const { compareCars, removeFromCompare, clearCompare, addToCompare } = useCompare();
 
   // Search modal state for adding new cars to comparison

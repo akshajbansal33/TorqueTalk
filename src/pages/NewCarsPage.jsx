@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import Header from '../components/Header';
 import SearchBox from '../components/SearchBox';
 import CarGrid from '../components/CarGrid';
@@ -8,7 +8,7 @@ import Footer from '../components/Footer';
 import { useCompare } from '../context/CompareContext';
 
 // Data imports
-import { cars } from '../data/cars';
+import { useCarCatalog } from '../context/CarCatalogContext';
 
 // Hook and utility imports
 import { useCarFilter } from '../hooks/useCarFilter';
@@ -17,6 +17,8 @@ import './Home.css';
 
 function NewCarsPage() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const { cars } = useCarCatalog();
 
 
   // 1. Invoke custom search/filter hook
@@ -26,12 +28,46 @@ function NewCarsPage() {
     activeTab,
     setActiveTab,
     filters,
+    setFilters,
     handleFilterChange,
     resetFilters,
     filteredCars,
     searchMode,
     setSearchMode
   } = useCarFilter(cars);
+
+  const scrollToCatalog = () => {
+    const el = document.getElementById('newcars-catalog-start');
+    if (el && typeof el.scrollIntoView === 'function') {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  // Sync URL query parameters (?brand=, ?budget=, ?bodyType=, ?q=, ?mode=, ?tab=)
+  useEffect(() => {
+    const brand = searchParams.get('brand');
+    const budget = searchParams.get('budget');
+    const bodyType = searchParams.get('bodyType');
+    const mode = searchParams.get('mode');
+    const tab = searchParams.get('tab');
+    const q = searchParams.get('q');
+
+    if (tab) setActiveTab(tab);
+    if (q) setSearchQuery(q);
+    if (mode) setSearchMode(mode);
+
+    if (brand || budget || bodyType) {
+      setFilters({
+        brand: brand || '',
+        budget: budget || '',
+        bodyType: bodyType || '',
+        fuel: '',
+        transmission: ''
+      });
+      const timerId = setTimeout(scrollToCatalog, 150);
+      return () => clearTimeout(timerId);
+    }
+  }, [searchParams, setActiveTab, setSearchQuery, setSearchMode, setFilters]);
 
   // 2. Comparison global state from CompareContext
   const { compareCars, toggleCompare, removeFromCompare, clearCompare } = useCompare();
@@ -78,6 +114,7 @@ function NewCarsPage() {
           loop 
           muted 
           playsInline
+          src="/new_car_video.mp4"
         >
           <source 
             src="/new_car_video.mp4" 
@@ -112,12 +149,7 @@ function NewCarsPage() {
             setActiveTab={setActiveTab}
             searchMode={searchMode}
             setSearchMode={setSearchMode}
-            onSearchSubmit={() => {
-              const element = document.getElementById('newcars-catalog-start');
-              if (element) {
-                element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              }
-            }}
+            onSearchSubmit={scrollToCatalog}
           />
         </div>
       </div>

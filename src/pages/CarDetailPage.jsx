@@ -4,7 +4,7 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import CompareBar from '../components/CompareBar';
 import CarCard, { formatIndianPrice } from '../components/CarCard';
-import { cars } from '../data/cars';
+import { useCarCatalog } from '../context/CarCatalogContext';
 import { getCarSpecifications } from '../data/carSpecifications';
 import { useCompare } from '../context/CompareContext';
 import { useGarage } from '../context/GarageContext';
@@ -22,6 +22,7 @@ import './CarDetailPage.css';
 function CarDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { cars } = useCarCatalog();
 
   // Find car corresponding to the route parameter
   const car = cars.find((item) => String(item.id) === String(id));

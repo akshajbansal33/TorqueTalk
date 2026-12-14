@@ -1,0 +1,284 @@
+/*
+  EditorialCarShowcase — Porsche-Inspired Luxury 2x2 Editorial Showcase
+  Two large visual sections, each containing two full-bleed car panels
+  with seamless hover-to-play video transitions.
+*/
+
+.editorial-showcase-wrapper {
+  display: flex;
+  flex-direction: column;
+  padding-top: 3.5rem;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.editorial-intro {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2.25rem;
+}
+
+.editorial-intro-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: var(--radius-full);
+  background: var(--primary-light);
+  border: 1px solid var(--primary-border);
+  color: var(--primary);
+}
+
+.editorial-intro-heading {
+  font-family: var(--font-heading);
+  font-size: clamp(2.1rem, 3.8vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--dark-900);
+  margin: 0;
+}
+
+.editorial-intro-accent {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-deep) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.editorial-intro-line {
+  width: 72px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--primary), transparent);
+  margin-top: 0.25rem;
+}
+
+.editorial-showcase-section {
+  padding: 0 0 2rem;
+}
+
+.editorial-two-col-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+/* Individual Full-Bleed Showcase Panel */
+.editorial-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 520px;
+  border-radius: 18px;
+  overflow: hidden;
+  text-decoration: none;
+  background-color: #060810;
+  isolation: isolate;
+  cursor: pointer;
+}
+
+.editorial-panel-img,
+.editorial-panel-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-panel-img {
+  z-index: 1;
+  opacity: 1;
+}
+
+.editorial-panel-video {
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.editorial-panel:hover .editorial-panel-img {
+  transform: scale(1.03);
+}
+
+.editorial-panel.is-playing .editorial-panel-video {
+  opacity: 1;
+}
+
+.editorial-panel.is-playing .editorial-panel-img {
+  opacity: 0;
+}
+
+/* Subtle Top & Bottom Editorial Vignettes */
+.editorial-panel-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 8, 16, 0.72) 0%,
+    rgba(6, 8, 16, 0.08) 32%,
+    rgba(6, 8, 16, 0.08) 58%,
+    rgba(6, 8, 16, 0.85) 100%
+  );
+}
+
+/* Top-Centered Model Title */
+.editorial-panel-top {
+  position: relative;
+  z-index: 4;
+  padding: 2rem 1.75rem 0;
+  text-align: center;
+}
+
+.editorial-panel-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.55rem, 2.3vw, 2.15rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  margin: 0;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+}
+
+/* Bottom Editorial Metadata & CTA */
+.editorial-panel-bottom {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 0 1.75rem 1.75rem;
+}
+
+.editorial-panel-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  max-width: 72%;
+}
+
+.editorial-panel-pills {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.editorial-panel-badge {
+  display: inline-block;
+  width: fit-content;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #f8fafc;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.editorial-panel-hover-hint {
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(248, 250, 252, 0.65);
+  transition: opacity 0.25s ease;
+}
+
+.editorial-panel.is-playing .editorial-panel-hover-hint {
+  opacity: 0;
+}
+
+.editorial-panel-tagline {
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: rgba(248, 250, 252, 0.9);
+  margin: 0;
+}
+
+.editorial-panel-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.editorial-cta-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  opacity: 0.85;
+  transition: opacity 0.25s ease;
+}
+
+.editorial-cta-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.08);
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.editorial-panel:hover .editorial-cta-label {
+  opacity: 1;
+}
+
+.editorial-panel:hover .editorial-cta-circle {
+  background-color: #ffffff;
+  color: #060810;
+  border-color: #ffffff;
+  transform: translateX(3px);
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .editorial-panel {
+    min-height: 440px;
+  }
+}
+
+/* Mobile & Touch Devices */
+@media (max-width: 768px) {
+  .editorial-showcase-section {
+    padding: 2.75rem 0;
+  }
+
+  .editorial-two-col-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .editorial-panel {
+    min-height: 380px;
+  }
+
+  .editorial-panel-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .editorial-panel-meta {
+    max-width: 100%;
+  }
+
+  .editorial-panel-hover-hint {
+    display: none;
+  }
+}

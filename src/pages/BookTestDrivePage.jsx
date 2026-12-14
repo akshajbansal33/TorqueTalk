@@ -3,7 +3,7 @@ import { useSearchParams, useNavigate, Link } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { formatIndianPrice } from '../components/CarCard';
-import { cars } from '../data/cars';
+import { useCarCatalog } from '../context/CarCatalogContext';
 import { getCarSpecifications } from '../data/carSpecifications';
 import './BookTestDrivePage.css';
 
@@ -35,6 +35,7 @@ const TIME_SLOTS = [
 function BookTestDrivePage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
+  const { cars } = useCarCatalog();
 
   // Derive carId from URL parameter or user selection
   const carIdParam = searchParams.get('carId');
@@ -44,7 +45,7 @@ function BookTestDrivePage() {
   // Current car object & authentic specs
   const selectedCar = useMemo(() => {
     return cars.find((c) => String(c.id) === String(selectedCarId)) || cars[0];
-  }, [selectedCarId]);
+  }, [cars, selectedCarId]);
 
   const carSpecs = useMemo(() => {
     return getCarSpecifications(selectedCar);
