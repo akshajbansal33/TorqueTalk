@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useUserPreferencesStore } from '../../store/userPreferencesStore';
 import { formatIndianPrice } from '../CarCard';
+import { handleCarImageError } from '../../utils/carMedia';
 import './RecentlyViewedStrip.css';
 
 function RecentlyViewedStrip() {
@@ -36,7 +37,13 @@ function RecentlyViewedStrip() {
         <div className="recently-viewed-grid">
           {recentlyViewedCars.map((car) => (
             <Link key={car.id} to={`/car/${car.id}`} className="recently-viewed-card">
-              <img src={car.image} alt={`${car.brand} ${car.name}`} className="recently-viewed-img" />
+              <img
+                src={car.image}
+                alt={`${car.brand} ${car.name}`}
+                className="recently-viewed-img"
+                loading="lazy"
+                onError={handleCarImageError}
+              />
               <div className="recently-viewed-meta">
                 <span className="recently-viewed-brand">{car.brand}</span>
                 <strong className="recently-viewed-name">{car.name}</strong>

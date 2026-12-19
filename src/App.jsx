@@ -13,8 +13,6 @@ const Home = lazy(() => import('./pages/Home'));
 const NewCarsPage = lazy(() => import('./pages/NewCarsPage'));
 const BrandsPage = lazy(() => import('./pages/BrandsPage'));
 const BodyTypesPage = lazy(() => import('./pages/BodyTypesPage'));
-const BudgetsPage = lazy(() => import('./pages/BudgetsPage'));
-const AboutUsPage = lazy(() => import('./pages/AboutUsPage'));
 const LoginPage = lazy(() => import('./pages/LoginPage'));
 const CarDetailPage = lazy(() => import('./pages/CarDetailPage'));
 const ComparePage = lazy(() => import('./pages/ComparePage'));
@@ -46,8 +44,6 @@ function App() {
                     <Route path="/new-cars" element={<NewCarsPage />} />
                     <Route path="/brands" element={<BrandsPage />} />
                     <Route path="/body-types" element={<BodyTypesPage />} />
-                    <Route path="/budgets" element={<BudgetsPage />} />
-                    <Route path="/about-us" element={<AboutUsPage />} />
                     <Route path="/signup" element={<LoginPage />} />
                     <Route path="/login" element={<LoginPage />} />
                     <Route path="/car/:id" element={<CarDetailPage />} />

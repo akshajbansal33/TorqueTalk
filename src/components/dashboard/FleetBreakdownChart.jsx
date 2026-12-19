@@ -2,10 +2,10 @@ import React, { useMemo } from 'react';
 import './FleetBreakdownChart.css';
 
 const FUEL_COLORS = {
-  Petrol: '#e50914',
-  Electric: '#38bdf8',
-  Hybrid: '#10b981',
-  Diesel: '#f59e0b'
+  Petrol: '#38bdf8',
+  Electric: '#10b981',
+  Hybrid: '#f59e0b',
+  Diesel: '#a78bfa'
 };
 
 function countByField(cars, field) {

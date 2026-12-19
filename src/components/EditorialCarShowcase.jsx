@@ -1,5 +1,6 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { handleCarImageError } from '../utils/carMedia';
 import './EditorialCarShowcase.css';
 
 /*
@@ -16,8 +17,7 @@ const SHOWCASE_SECTIONS = [
         name: 'Porsche 911',
         badge: 'Gasoline · Flat-6',
         tagline: 'Iconic rear-engine sports car built for pure driving precision.',
-        image:
-          'https://upload.wikimedia.org/wikipedia/commons/2/20/Porsche_911_%28992%29_Carrera_GTS.jpg',
+        image: '/Image/Porche 911/Proche 911.jpg',
         video: '/video/Porche 911.mp4'
       },
       {
@@ -25,8 +25,7 @@ const SHOWCASE_SECTIONS = [
         name: 'Lamborghini Temerario',
         badge: 'Hybrid · Twin-Turbo V8',
         tagline: 'High-revving electrified supercar with unmistakable Italian drama.',
-        image:
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Lamborghini_Temerario_IMG_5361.jpg/1280px-Lamborghini_Temerario_IMG_5361.jpg',
+        image: '/Image/Lamborghini Temerario/gallery4-desktop.webp',
         video: '/video/Lamborghini Temerario (2).mp4'
       }
     ]
@@ -39,8 +38,7 @@ const SHOWCASE_SECTIONS = [
         name: 'Aston Martin DB12',
         badge: 'Gasoline · Twin-Turbo V8',
         tagline: 'The world’s first super tourer, sculpted for effortless velocity.',
-        image:
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Aston_Martin_DB12_1X7A1921.jpg/1280px-Aston_Martin_DB12_1X7A1921.jpg',
+        image: '/Image/Aston Martin DB12/DB12_exterior_tiles_grille_2.webp',
         video: '/video/Aston Martin DB12.mp4'
       },
       {
@@ -48,8 +46,7 @@ const SHOWCASE_SECTIONS = [
         name: 'Aston Martin Valhalla',
         badge: 'Hybrid · Mid-Engine',
         tagline: 'Formula 1 inspired aerodynamics fused with hybrid hypercar thrust.',
-        image:
-          'https://upload.wikimedia.org/wikipedia/commons/0/0b/2022_Aston_Martin_Valhalla_1.jpg',
+        image: '/Image/Aston Martin Valhalla/76bc6da0-a443-4ba6-a27e-1358a6d94f0c.avif',
         video: '/video/spider-teaser-desktop.mp4'
       }
     ]
@@ -114,6 +111,7 @@ function ShowcasePanel({ car }) {
         alt={car.name}
         className="editorial-panel-img"
         loading="lazy"
+        onError={handleCarImageError}
       />
 
       {/* Hover-to-Play Video (muted, inline, no controls) */}

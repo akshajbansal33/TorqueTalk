@@ -1,48 +1,72 @@
 .saved-calc-table-wrap {
   overflow-x: auto;
+  border-radius: 14px;
+  border: 1px solid var(--hairline);
 }
 
 .saved-calc-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
 }
 
 .saved-calc-table th,
 .saved-calc-table td {
   text-align: left;
-  padding: 0.75rem 0.85rem;
-  border-bottom: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--hairline);
 }
 
 .saved-calc-table th {
-  font-size: 0.76rem;
+  background: var(--page-bg);
+  font-size: 0.72rem;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--text-secondary, #a1a1aa);
+  letter-spacing: 0.08em;
+  color: var(--dark-400);
+}
+
+.saved-calc-table tbody tr {
+  transition: background-color var(--transition-fast);
+}
+
+.saved-calc-table tbody tr:hover {
+  background: rgba(56, 189, 248, 0.04);
+}
+
+.saved-calc-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.saved-calc-table td {
+  color: var(--dark-800);
+  font-variant-numeric: tabular-nums;
 }
 
 .calc-car-name {
   font-weight: 700;
-  color: var(--text-primary, #ffffff);
+  color: var(--dark-900) !important;
 }
 
 .calc-emi-val {
-  font-weight: 700;
-  color: #10b981;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  color: #10b981 !important;
 }
 
 .btn-delete-calc {
-  background: rgba(239, 68, 68, 0.14);
-  color: #fca5a5;
-  border: 1px solid rgba(239, 68, 68, 0.3);
-  border-radius: 8px;
-  padding: 5px 10px;
-  font-size: 0.78rem;
-  font-weight: 600;
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.28);
+  border-radius: var(--radius-full);
+  padding: 5px 12px;
+  font-size: 0.76rem;
+  font-weight: 700;
   cursor: pointer;
+  transition: all var(--transition-fast);
 }
 
 .btn-delete-calc:hover {
-  background: rgba(239, 68, 68, 0.25);
+  background: #ef4444;
+  color: #ffffff;
 }

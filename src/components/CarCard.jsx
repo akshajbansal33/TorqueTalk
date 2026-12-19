@@ -2,6 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useCompare } from '../context/CompareContext';
 import { useGarage } from '../context/GarageContext';
+import { handleCarImageError } from '../utils/carMedia';
 import './CarCard.css';
 
 /* 
@@ -65,7 +66,13 @@ function CarCard({ car, onCompareToggle, isCompared, onViewDetails }) {
         onKeyDown={(e) => { if (e.key === 'Enter') handleNavigate(); }}
         title={`View details for ${brand} ${name}`}
       >
-        <img src={image} alt={`${brand} ${name}`} className="car-card-img" loading="lazy" />
+        <img
+          src={image}
+          alt={`${brand} ${name}`}
+          className="car-card-img"
+          loading="lazy"
+          onError={handleCarImageError}
+        />
         
         {/* Conditional badge showing if car is New or Used */}
         <span className={`car-badge ${isUsed ? 'car-badge-used' : 'car-badge-new'}`}>

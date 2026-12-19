@@ -3,8 +3,14 @@ import { useNavigate, Link } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import GarageDrawer from '../components/GarageDrawer';
-import { useGarage, PROTECTION_PACKAGES, DELIVERY_OPTIONS } from '../context/GarageContext';
+import {
+  useGarage,
+  PROTECTION_PACKAGES,
+  DELIVERY_OPTIONS,
+  RESERVATION_TOKEN_PER_CAR
+} from '../context/GarageContext';
 import { formatIndianPrice } from '../components/CarCard';
+import { handleCarImageError } from '../utils/carMedia';
 import './GaragePage.css';
 
 /* 
@@ -128,14 +134,11 @@ function GaragePage() {
   const validateFullForm = () => {
     const fieldsToValidate = ['fullName', 'email', 'phone', 'panNumber', 'agreeTerms'];
     let isValid = true;
-    const newErrors = {};
 
     fieldsToValidate.forEach((field) => {
-      const value = formData[field];
-      const valid = validateField(field, value);
+      const valid = validateField(field, formData[field]);
       if (!valid) {
         isValid = false;
-        newErrors[field] = formErrors[field] || 'Required';
       }
     });
 
@@ -259,12 +262,12 @@ function GaragePage() {
               <div className="step-circle">{checkoutStep > 1 ? '✓' : '1'}</div>
               <span className="step-label">1. Configure Fleet</span>
             </div>
-            <div className="step-connector"></div>
+            <div className={`step-connector ${checkoutStep > 1 ? 'completed' : ''}`} />
             <div className={`step-item ${checkoutStep >= 2 ? 'active' : ''} ${checkoutStep > 2 ? 'completed' : ''}`}>
               <div className="step-circle">{checkoutStep > 2 ? '✓' : '2'}</div>
               <span className="step-label">2. VIP Verification</span>
             </div>
-            <div className="step-connector"></div>
+            <div className={`step-connector ${checkoutStep > 2 ? 'completed' : ''}`} />
             <div className={`step-item ${checkoutStep >= 3 ? 'active' : ''}`}>
               <div className="step-circle">3</div>
               <span className="step-label">3. Allocation Pass</span>
@@ -333,7 +336,11 @@ function GaragePage() {
 
               <span className="processing-pct">{asyncProgress}% Completed</span>
               <p className="processing-security-note">
-                🔒 Protected by 256-Bit TLS Bank-Grade Automotive Escrow
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+                <span>Protected by 256-Bit TLS Bank-Grade Automotive Escrow</span>
               </p>
             </div>
           </div>
@@ -388,7 +395,11 @@ function GaragePage() {
                         <div key={item.id} className="garage-detail-card">
                           <div className="card-top-row">
                             <div className="card-img-box">
-                              <img src={car.image} alt={`${car.brand} ${car.name}`} />
+                              <img
+                                src={car.image}
+                                alt={`${car.brand} ${car.name}`}
+                                onError={handleCarImageError}
+                              />
                             </div>
 
                             <div className="card-main-meta">
@@ -442,7 +453,9 @@ function GaragePage() {
                           <div className="card-token-footer">
                             <div className="token-item-info">
                               <span>Allocation Lock Deposit:</span>
-                              <strong>₹ 50,000 (100% Refundable)</strong>
+                              <strong>
+                                ₹ {RESERVATION_TOKEN_PER_CAR.toLocaleString('en-IN')} (100% Refundable)
+                              </strong>
                             </div>
                             <Link to={`/car/${car.id}`} className="link-view-specs">
                               Full Specs Sheet →
@@ -729,7 +742,11 @@ function GaragePage() {
                     <div className="reservation-cars-mini-list">
                       {garageItems.map((item) => (
                         <div key={item.id} className="mini-car-item">
-                          <img src={item.car.image} alt={item.car.name} />
+                          <img
+                            src={item.car.image}
+                            alt={item.car.name}
+                            onError={handleCarImageError}
+                          />
                           <div>
                             <strong>{item.car.brand} {item.car.name}</strong>
                             <small>{formatIndianPrice(item.car.price)}</small>
@@ -828,7 +845,11 @@ function GaragePage() {
                     <div className="vehicles-receipt-list">
                       {allocationCertificate.cars.map((item) => (
                         <div key={item.id} className="receipt-car-card">
-                          <img src={item.car.image} alt={item.car.name} />
+                          <img
+                            src={item.car.image}
+                            alt={item.car.name}
+                            onError={handleCarImageError}
+                          />
                           <div className="receipt-car-meta">
                             <span className="brand">{item.car.brand}</span>
                             <strong>{item.car.name}</strong>
@@ -836,7 +857,9 @@ function GaragePage() {
                           </div>
                           <div className="receipt-car-price">
                             <span>Ex-Showroom: {formatIndianPrice(item.car.price)}</span>
-                            <small>Token: ₹ 50,000</small>
+                            <small>
+                              Token: ₹ {RESERVATION_TOKEN_PER_CAR.toLocaleString('en-IN')}
+                            </small>
                           </div>
                         </div>
                       ))}

@@ -17,6 +17,11 @@
               box-shadow 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* On Home, float directly over the Hero video section */
+.header-wrapper.is-home {
+  position: fixed;
+}
+
 /* =========================================
    1. TRANSPARENCY & GLASS EFFECTS
    ========================================= */
@@ -36,24 +41,18 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-/* Home Page When At Top (Ultra-Transparent, Blends with Hero) */
+/* Home Page When At Top: Completely Transparent Over Hero Video */
 .header-wrapper.is-home.is-top {
-  background-color: rgba(5, 7, 14, 0.06);
-  backdrop-filter: blur(8px) saturate(135%);
-  -webkit-backdrop-filter: blur(8px) saturate(135%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-  box-shadow: none;
-}
-
-/* Light Theme on Home Top: Hero video is dark, keep it sleek & transparent */
-:root:not([data-theme='dark']) .header-wrapper.is-home.is-top {
-  background-color: rgba(15, 23, 42, 0.12);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
 }
 
 /* Scrolled State: Refined Transparent Frosted Glass */
 .header-wrapper.is-scrolled {
-  background-color: rgba(255, 255, 255, 0.62);
+  background-color: rgba(255, 255, 255, 0.72);
   backdrop-filter: blur(22px) saturate(180%);
   -webkit-backdrop-filter: blur(22px) saturate(180%);
   border-bottom: 1px solid rgba(15, 23, 42, 0.08);
@@ -61,7 +60,7 @@
 }
 
 [data-theme='dark'] .header-wrapper.is-scrolled {
-  background-color: rgba(6, 10, 20, 0.56);
+  background-color: rgba(6, 10, 20, 0.68);
   backdrop-filter: blur(24px) saturate(190%);
   -webkit-backdrop-filter: blur(24px) saturate(190%);
   border-bottom: 1px solid rgba(255, 255, 255, 0.07);
@@ -69,16 +68,199 @@
 }
 
 /* =========================================
-   2. HEADER CONTAINER & LAYOUT
+   2. HEADER CONTAINER & 3-ZONE LAYOUT
    ========================================= */
 
 .header-container {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 72px;
+  padding: 0 var(--space-lg);
+  gap: var(--space-md);
+}
+
+.header-left {
+  justify-self: start;
+  display: flex;
+  align-items: center;
+}
+
+.header-center {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+}
+
+.header-right {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Left Menu Trigger Button */
+.left-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: var(--radius-full);
+  background: rgba(15, 23, 42, 0.06);
+  border: 1px solid var(--hairline);
+  color: var(--dark-900);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.header-wrapper.is-home.is-top .left-menu-btn {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  backdrop-filter: blur(8px);
+}
+
+[data-theme='dark'] .left-menu-btn {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #f8fafc;
+}
+
+.left-menu-btn:hover {
+  border-color: var(--primary-border);
+  color: var(--primary);
+}
+
+.menu-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 18px;
+}
+
+.menu-bars span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background: currentColor;
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.left-menu-btn.open .menu-bars span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.left-menu-btn.open .menu-bars span:nth-child(2) {
+  opacity: 0;
+}
+
+.left-menu-btn.open .menu-bars span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* Ensure fixed menu drawer always spans full viewport without ancestor filter clipping */
+.header-wrapper.menu-open {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Left Slide-Out Menu Drawer */
+.left-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 8, 16, 0.85);
+  z-index: 1090;
+}
+
+.left-menu-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  height: 100vh;
+  width: 290px;
+  max-width: 85vw;
+  background-color: #ffffff;
+  border-right: 1px solid var(--glass-border);
+  padding: 1.5rem 1.25rem;
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  transform: translateX(-100%);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 16px 0 40px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme='dark'] .left-menu-drawer {
+  background-color: #0d1424;
+}
+
+.left-menu-drawer.open {
+  transform: translateX(0);
+}
+
+.left-menu-drawer-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 72px;
-  padding: 0 var(--space-lg);
-  gap: var(--space-lg);
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.left-menu-drawer-title {
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.left-menu-close {
+  background: transparent;
+  border: 1px solid var(--hairline);
+  color: var(--dark-900);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-admin-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid rgba(229, 9, 20, 0.35);
+  background: rgba(229, 9, 20, 0.08);
+}
+
+.menu-admin-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(229, 9, 20, 0.2);
+  color: #fca5a5;
+}
+
+@media (max-width: 600px) {
+  .left-menu-label,
+  .desktop-only-action {
+    display: none !important;
+  }
+
+  .header-container {
+    padding: 0 var(--space-md);
+  }
 }
 
 /* =========================================
@@ -305,6 +487,13 @@
   transition: all var(--transition-fast);
   border: none;
   cursor: pointer;
+}
+
+.login-btn.login-icon-only {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  justify-content: center;
 }
 
 .login-btn:hover {

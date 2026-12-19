@@ -9,7 +9,6 @@ import { CompareProvider } from '../context/CompareContext';
 import { GarageProvider } from '../context/GarageContext';
 import BrandsPage from './BrandsPage';
 import BodyTypesPage from './BodyTypesPage';
-import BudgetsPage from './BudgetsPage';
 import NewCarsPage from './NewCarsPage';
 
 function renderPages(initialEntry) {
@@ -22,7 +21,6 @@ function renderPages(initialEntry) {
               <Routes>
                 <Route path="/brands" element={<BrandsPage />} />
                 <Route path="/body-types" element={<BodyTypesPage />} />
-                <Route path="/budgets" element={<BudgetsPage />} />
                 <Route path="/new-cars" element={<NewCarsPage />} />
               </Routes>
             </GarageProvider>
@@ -33,18 +31,9 @@ function renderPages(initialEntry) {
   );
 }
 
-describe('Brands, BodyTypes, and Budgets filter navigation', () => {
+describe('Brands and BodyTypes filter navigation', () => {
   beforeEach(() => {
     localStorage.clear();
-  });
-
-  it('navigates from BudgetsPage to NewCarsPage filtered by selected budget', async () => {
-    const user = userEvent.setup();
-    renderPages('/budgets');
-
-    await user.click(screen.getByText('₹70–90 Lakh'));
-    expect(screen.getByText('Trending Discovery Cars')).toBeInTheDocument();
-    expect(screen.queryByText('Aston Martin Valhalla')).not.toBeInTheDocument();
   });
 
   it('navigates from BrandsPage to NewCarsPage filtered by selected brand', async () => {

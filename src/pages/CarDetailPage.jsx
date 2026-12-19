@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
@@ -9,6 +9,7 @@ import { getCarSpecifications } from '../data/carSpecifications';
 import { useCompare } from '../context/CompareContext';
 import { useGarage } from '../context/GarageContext';
 import { useUserPreferencesStore } from '../store/userPreferencesStore';
+import { getCarGallery, handleCarImageError } from '../utils/carMedia';
 import './CarDetailPage.css';
 
 /* 
@@ -34,20 +35,38 @@ function CarDetailPage() {
   // Component UI State
   const [activeTab, setActiveTab] = useState('performance');
   const [colorSelections, setColorSelections] = useState({});
+  const [activePhotoIndex, setActivePhotoIndex] = useState(0);
   const [isCopied, setIsCopied] = useState(false);
   const isCompared = car ? isCarCompared(car.id) : false;
   const inGarage = car ? isInGarage(car.id) : false;
 
+  const galleryPhotos = useMemo(() => getCarGallery(car), [car]);
+  const activePhoto = galleryPhotos[activePhotoIndex] || galleryPhotos[0];
+  const activePhotoSrc = activePhoto?.url || car?.image;
+  const exteriorPhotos = galleryPhotos.filter((p) => p.category === 'exterior');
+  const interiorPhotos = galleryPhotos.filter((p) => p.category === 'interior');
+
   // Derived selected color for currently viewed car
   const selectedColor = colorSelections[id] || (specs?.colors?.[0]?.name ?? '');
 
-  // Reset scroll and track recently viewed car in Zustand store
+  // Reset scroll, gallery index, and track recently viewed car in Zustand store
   useEffect(() => {
     window.scrollTo(0, 0);
+    setActivePhotoIndex(0);
     if (car) {
       addRecentlyViewed(car);
     }
   }, [id, car, addRecentlyViewed]);
+
+  const handlePrevPhoto = () => {
+    if (galleryPhotos.length <= 1) return;
+    setActivePhotoIndex((prev) => (prev === 0 ? galleryPhotos.length - 1 : prev - 1));
+  };
+
+  const handleNextPhoto = () => {
+    if (galleryPhotos.length <= 1) return;
+    setActivePhotoIndex((prev) => (prev === galleryPhotos.length - 1 ? 0 : prev + 1));
+  };
 
   const handleSelectColor = (colorName) => {
     setColorSelections((prev) => ({ ...prev, [id]: colorName }));
@@ -137,9 +156,11 @@ function CarDetailPage() {
               <div className="showcase-media-column">
                 <div className="showcase-image-wrapper">
                   <img 
-                    src={car.image} 
-                    alt={`${car.brand} ${car.name}`} 
+                    key={activePhotoSrc}
+                    src={activePhotoSrc}
+                    alt={activePhoto?.alt || `${car.brand} ${car.name} - View ${activePhotoIndex + 1}`}
                     className="showcase-image" 
+                    onError={handleCarImageError}
                   />
                   
                   {/* Badges Overlay */}
@@ -153,6 +174,34 @@ function CarDetailPage() {
                     </div>
                   </div>
 
+                  {galleryPhotos.length > 1 && (
+                    <>
+                      <button
+                        type="button"
+                        className="gallery-nav-btn gallery-nav-prev"
+                        onClick={handlePrevPhoto}
+                        aria-label="Previous photo"
+                      >
+                        ‹
+                      </button>
+                      <button
+                        type="button"
+                        className="gallery-nav-btn gallery-nav-next"
+                        onClick={handleNextPhoto}
+                        aria-label="Next photo"
+                      >
+                        ›
+                      </button>
+                      <div className="gallery-counter-pill">
+                        <span>{activePhoto?.category === 'interior' ? 'Interior' : 'Exterior'}</span>
+                        {' · '}
+                        <span>{activePhoto?.angle}</span>
+                        {' · '}
+                        {activePhotoIndex + 1} / {galleryPhotos.length}
+                      </div>
+                    </>
+                  )}
+
                   {car.isUsed && car.odometer && (
                     <div className="showcase-odometer-tag">
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -163,6 +212,80 @@ function CarDetailPage() {
                     </div>
                   )}
                 </div>
+
+                {/* BMW-Style Minimalist Pagination Dots */}
+                {galleryPhotos.length > 1 && (
+                  <div className="gallery-dots-strip" role="tablist" aria-label="Vehicle photo gallery">
+                    {galleryPhotos.map((photo, idx) => (
+                      <button
+                        key={`${photo.url}-${idx}`}
+                        type="button"
+                        role="tab"
+                        aria-selected={idx === activePhotoIndex}
+                        className={`gallery-dot-btn ${idx === activePhotoIndex ? 'active' : ''}`}
+                        onClick={() => setActivePhotoIndex(idx)}
+                        aria-label={`View photo ${idx + 1} of ${galleryPhotos.length}`}
+                      />
+                    ))}
+                  </div>
+                )}
+
+                {/* Clearly Separated Exterior (3) & Interior (2) Thumbnail Sections */}
+                {galleryPhotos.length > 1 && (
+                  <div className="gallery-sections-wrap">
+                    <div className="gallery-group">
+                      <span className="gallery-group-label">Exterior ({exteriorPhotos.length})</span>
+                      <div className="gallery-group-thumbs">
+                        {galleryPhotos.map((photo, idx) =>
+                          photo.category === 'exterior' ? (
+                            <button
+                              key={`${photo.url}-${idx}`}
+                              type="button"
+                              className={`gallery-mini-thumb ${idx === activePhotoIndex ? 'active' : ''}`}
+                              onClick={() => setActivePhotoIndex(idx)}
+                              title={photo.angle}
+                              aria-label={`${photo.angle} photo`}
+                            >
+                              <img
+                                src={photo.url}
+                                alt={photo.alt}
+                                loading="lazy"
+                                onError={handleCarImageError}
+                              />
+                            </button>
+                          ) : null
+                        )}
+                      </div>
+                    </div>
+
+                    {interiorPhotos.length > 0 && (
+                      <div className="gallery-group">
+                        <span className="gallery-group-label">Interior ({interiorPhotos.length})</span>
+                        <div className="gallery-group-thumbs">
+                          {galleryPhotos.map((photo, idx) =>
+                            photo.category === 'interior' ? (
+                              <button
+                                key={`${photo.url}-${idx}`}
+                                type="button"
+                                className={`gallery-mini-thumb ${idx === activePhotoIndex ? 'active' : ''}`}
+                                onClick={() => setActivePhotoIndex(idx)}
+                                title={photo.angle}
+                                aria-label={`${photo.angle} photo`}
+                              >
+                                <img
+                                  src={photo.url}
+                                  alt={photo.alt}
+                                  loading="lazy"
+                                  onError={handleCarImageError}
+                                />
+                              </button>
+                            ) : null
+                          )}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
 
                 {/* Key Benchmark Stat Strip */}
                 {specs && (

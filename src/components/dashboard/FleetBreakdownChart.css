@@ -5,37 +5,38 @@
 }
 
 .fleet-chart-card {
-  background: var(--bg-primary, #0b0b0f);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
-  border-radius: 12px;
-  padding: 1rem 1.2rem;
+  background: var(--page-bg);
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  padding: 1.2rem 1.35rem;
 }
 
 .fleet-chart-heading {
-  font-size: 0.95rem;
+  font-family: var(--font-heading);
+  font-size: 0.96rem;
   font-weight: 700;
-  margin: 0 0 0.9rem;
-  color: var(--text-primary, #ffffff);
+  margin: 0 0 1rem;
+  color: var(--dark-900);
 }
 
 .fleet-bars-list {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 0.95rem;
 }
 
 .fleet-bar-meta {
   display: flex;
   justify-content: space-between;
   font-size: 0.85rem;
-  margin-bottom: 0.35rem;
-  color: var(--text-primary, #ffffff);
+  margin-bottom: 0.4rem;
+  color: var(--dark-900);
 }
 
 .fleet-bar-label {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.5rem;
   font-weight: 600;
 }
 
@@ -46,22 +47,24 @@
 }
 
 .fleet-bar-count {
-  color: var(--text-secondary, #a1a1aa);
-  font-size: 0.82rem;
+  color: var(--dark-400);
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .fleet-bar-track {
   width: 100%;
   height: 9px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--light-200);
   overflow: hidden;
 }
 
 .fleet-bar-fill {
   height: 100%;
   border-radius: 999px;
-  transition: width 0.35s ease;
+  transition: width 0.4s ease;
 }
 
 .fleet-svg-chart {
@@ -71,22 +74,23 @@
 }
 
 .svg-bar-label {
-  fill: var(--text-primary, #ffffff);
+  fill: var(--dark-900);
   font-size: 12px;
   font-weight: 600;
 }
 
 .svg-bar-track {
-  fill: rgba(255, 255, 255, 0.08);
+  fill: var(--light-200);
 }
 
 .svg-bar-fill {
-  fill: #e50914;
+  fill: var(--primary);
 }
 
 .svg-bar-value {
-  fill: var(--text-secondary, #a1a1aa);
+  fill: var(--dark-400);
   font-size: 11px;
+  font-weight: 600;
 }
 
 @media (max-width: 768px) {
